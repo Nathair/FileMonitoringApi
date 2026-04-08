@@ -1,0 +1,13 @@
+services:
+  file-monitoring-api:
+    build:
+      context: ./FileMonitoringApi
+      dockerfile: Dockerfile
+    ports:
+      - "5002:8080"
+    volumes:
+      - ./docker_data/data:/app/data
+      - ./docker_data/out:/app/out
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - FileMonitoring__FilePath=/app/data/data.csv
